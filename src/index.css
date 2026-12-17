@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-serif: "Lora", Georgia, serif;
+    --a11y-brightness: 1;
+    --a11y-contrast: 1;
+    --a11y-grayscale: 0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    filter: brightness(var(--a11y-brightness)) contrast(var(--a11y-contrast)) grayscale(var(--a11y-grayscale));
+  }
+
+  body {
+    background-color: #eff6ff;
+    color: #0f172a;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.a11y-monochrome body {
+    background-color: #f8fafc;
+    color: #111827;
+  }
+
+  html.dark body {
+    background-color: #0e141b;
+    color: #f1f5f9;
+  }
+
+  /* WCAG 2.2 AA/AAA High-visibility keyboard focus indicator */
+  :focus-visible {
+    outline: 3px solid #0369a1;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
+  html.a11y-monochrome :focus-visible {
+    outline: 3px solid #111827;
+  }
+
+  html.dark.a11y-monochrome :focus-visible {
+    outline: 3px solid #ffffff;
+  }
+
+  /* Contrast level refinements for crisp borders and text legibility */
+  html.a11y-contrast-high body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  html.dark.a11y-contrast-high body {
+    background-color: #070a0e;
+    color: #ffffff;
+  }
+
+  html.a11y-contrast-max body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  html.dark.a11y-contrast-max body {
+    background-color: #000000;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft pinpoint pulse animation */
+@keyframes soft-pin-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.pin-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soft-pin-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}

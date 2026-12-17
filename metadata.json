@@ -1,0 +1,6 @@
+{
+  "name": "Нэг улс, Нэг амь",
+  "description": "Монгол орны бүх хөгжлийн бэрхшээлтэй иргэдийг дэмжих, сэргээн засах төвүүдийн нэгдсэн хүртээмжтэй хөтөч — Accessible nationwide guide to handicap and rehabilitation centers across Mongolia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
